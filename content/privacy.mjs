@@ -23,7 +23,8 @@ export const privacy = {
         'A játékkal gyerekek is játszhatnak, ezért sem adatgyűjtés, sem reklám, sem külső oldalra vezető hivatkozás nincs benne.',
       ]],
       ['A humbiland.com weboldal', [
-        'Az oldalon nincs látogatottságmérés, reklám vagy követés. Ha nyelvet váltasz, egy süti (`lang`) legfeljebb egy évig megjegyzi a választásodat. Az oldalt a Cloudflare szolgálja ki, amely a működtetéshez és a védelemhez technikai adatokat, például IP-címet kezel.',
+        'Az oldalon nincs reklám, és nem követünk más weboldalakon. Ha nyelvet váltasz, egy süti (`lang`) legfeljebb egy évig megjegyzi a választásodat. Az oldalt a Cloudflare szolgálja ki, amely a működtetéshez és a védelemhez technikai adatokat, például IP-címet kezel.',
+        'A látogatottságot a saját Umami rendszerünkkel mérjük (`stats.procoder.hu`), süti nélkül. Azt látjuk, melyik oldalt nyitották meg, honnan érkezett a látogató, milyen böngészőt, készüléket, képernyőméretet és nyelvet használ, és nagyjából honnan (például melyik országból) nézi az oldalt. Az IP-cím a méréskor eljut a rendszerhez, amely ebből állapítja meg a helyet és különbözteti meg a látogatókat, de magát az IP-címet nem menti el a statisztikába.',
       ]],
       ['Ha írsz nekünk', [
         'Ha e-mailt küldesz, a címedet és a leveledet csak a válaszadáshoz használjuk, és kérésedre töröljük.',
@@ -58,7 +59,8 @@ export const privacy = {
         'Children can play this game, so it contains no data collection, no advertising and no links to outside pages.',
       ]],
       ['The humbiland.com website', [
-        'The site has no analytics, advertising or tracking. If you switch language, a cookie (`lang`) remembers your choice for up to one year. The site is served by Cloudflare, which handles technical data such as IP addresses to run and protect it.',
+        'The site has no advertising, and we do not track you across other websites. If you switch language, a cookie (`lang`) remembers your choice for up to one year. The site is served by Cloudflare, which handles technical data such as IP addresses to run and protect it.',
+        'We measure visits with our own Umami system (`stats.procoder.hu`), without cookies. We see which page was opened, where the visitor came from, their browser, device, screen size and language, and their approximate location (such as country). The IP address reaches the system during measurement, where it is used to work out the location and tell visitors apart, but the IP address itself is not saved in the statistics.',
       ]],
       ['If you write to us', [
         'If you send us an email, we use your address and message only to reply, and delete them on request.',

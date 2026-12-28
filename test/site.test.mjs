@@ -44,6 +44,15 @@ for (const lang of ['hu', 'en']) test(`minden hivatkozott fájl és horgony megv
     for (const [, mood] of body.matchAll(/data-mood="(\w+)"/g)) assert.ok(existsSync(`dist/img/${id}/${mood}.webp`), `${id}/${mood}`);
 });
 
+test('a mérőkód minden oldalon ott van, és a CSP átengedi', () => {
+  const headers = readFileSync('dist/_headers', 'utf8');
+  for (const file of ['hu/index.html', 'en/index.html', `hu/${privacy.hu.path}/index.html`, `en/${privacy.en.path}/index.html`, '404.html']) {
+    const [, origin] = /<script src="(https:\/\/[^/"]+)\/script\.js" data-website-id="[\da-f-]{36}"/.exec(readFileSync(`dist/${file}`, 'utf8')) ?? [];
+    assert.ok(origin, file);
+    for (const rule of ['script-src', 'connect-src']) assert.ok(headers.includes(`${rule} 'self' ${origin};`), rule);
+  }
+});
+
 test('az adatvédelmi oldalak elérhetők és teljesek', () => {
   assert.equal(privacy.hu.sections.length, privacy.en.sections.length);
   for (const lang of ['hu', 'en']) {

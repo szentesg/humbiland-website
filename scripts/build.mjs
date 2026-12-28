@@ -8,6 +8,9 @@ import { strings } from '../content/strings.mjs';
 import { privacy } from '../content/privacy.mjs';
 
 const SITE = 'https://humbiland.com';
+// Látogatottságmérés (Umami). Csak az éles címeken mér; a #szereplő váltás nem új oldalmegtekintés.
+const STATS = 'https://stats.procoder.hu';
+const STATS_ID = 'afb82ffc-77f1-4c28-a59c-530115ea6d30';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const size = async (path) => { const m = await sharp(`public${path}`).metadata(); return `width="${m.width}" height="${m.height}"`; };
 
@@ -50,7 +53,8 @@ const head = (lang, t, extra = '') => `<!doctype html>
 <meta name="theme-color" content="#14123a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${css}">
-${extra}</head>`;
+${extra}<script src="${STATS}/script.js" data-website-id="${STATS_ID}" data-domains="humbiland.com,www.humbiland.com" data-exclude-hash="true" defer></script>
+</head>`;
 
 async function page(lang) {
   const t = strings[lang], other = lang === 'hu' ? 'en' : 'hu';
@@ -195,7 +199,7 @@ await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<ur
 await writeFile('dist/_headers', `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' ${STATS}; connect-src 'self' ${STATS}; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /img/*
