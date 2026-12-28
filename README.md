@@ -12,4 +12,4 @@ Kétnyelvű (magyar, angol) statikus oldal, Cloudflare Worker szolgálja ki. A `
 - `content/` – minden szöveg és a szereplők
 - `src/` – worker, stílus, böngészős kód
 - `scripts/` – build, képfeldolgozás, képernyőképek
-- `docs/hianyzo-anyagok.md` – hiányzó képek, zene és a promptok
+- `public/audio/theme.mp3` – a főtéma ismételhető változata; az eredetije a design mappában van

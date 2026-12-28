@@ -55,8 +55,8 @@ if (music) {
   theme.volume = 0.4;
   music.addEventListener('click', () => { if (theme.paused) theme.play(); else theme.pause(); });
   const sync = () => {
-    music.setAttribute('aria-pressed', String(!theme.paused));
-    music.textContent = theme.paused ? music.dataset.on : music.dataset.off;
+    music.classList.toggle('on', !theme.paused);
+    music.querySelector('span').textContent = theme.paused ? music.dataset.on : music.dataset.off;
   };
   theme.addEventListener('play', sync);
   theme.addEventListener('pause', sync);

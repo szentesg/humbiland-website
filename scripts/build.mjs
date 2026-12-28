@@ -87,7 +87,7 @@ async function page(lang) {
 <a class="skip" href="#cast">${t.skip}</a>
 <header class="top">
 <nav aria-label="${t.navLabel}"><a href="#cast">${t.navCast}</a><a href="#story">${t.navStory}</a><a href="#game">${t.navGame}</a></nav>
-<div class="tools">${hasMusic ? `<button type="button" id="music" aria-pressed="false" data-on="${t.musicOn}" data-off="${t.musicOff}">${t.musicOn}</button>` : ''}<a href="/${other}/" hreflang="${other}" lang="${other}" data-lang="${other}" title="${t.langTitle}">${t.langLabel}</a></div>
+<div class="tools"><a href="/${other}/" hreflang="${other}" lang="${other}" data-lang="${other}" title="${t.langTitle}">${t.langLabel}</a></div>
 </header>
 <main>
 <section class="descent" aria-label="Humbiland">
@@ -142,6 +142,7 @@ ${hasPicnic ? `<figure class="leaf left">${await scene('picnic', S.picnic.alt, '
 <footer><p>${t.footer}</p></footer>
 </section>
 </main>
+${hasMusic ? `<button type="button" id="music" data-on="${t.musicOn}" data-off="${t.musicOff}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5v10.2A3.6 3.6 0 1 0 11 18V8.4l8-1.9v6.2a3.6 3.6 0 1 0 2 3.3V2z"/></svg><span>${t.musicOn}</span></button>` : ''}
 ${hasMusic ? '<audio id="theme" src="/audio/theme.mp3" loop preload="none"></audio>' : ''}
 </body>
 </html>`;
