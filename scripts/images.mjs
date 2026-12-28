@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import sharp from 'sharp';
 
 const SRC = process.env.HUMBILAND_DESIGN ?? join(homedir(), 'development/design/Humbiland');
+const GAME = process.env.HUMBILAND_GAME ?? join(homedir(), 'development/godot/humbiland/game');
 const OUT = 'public/img';
 const MOODS = {
   base: /alap|base/i,
@@ -79,7 +80,8 @@ async function scenes() {
     await sharp(path).extract({ left: l, top: t, width: r - l + 1, height: b - t + 1 })
       .resize({ width }).webp({ quality: 86, alphaQuality: 95 }).toFile(join(OUT, out));
   };
-  await trimmed(join(s, 'urhajo-atlatszo.png'), 1200, 'scenes/ship.webp');
+  // Az űrhajó ugyanaz, mint a játék Landolás részében.
+  await trimmed(join(GAME, 'minigames/landing/ship.webp'), 1010, 'scenes/ship.webp');
   await trimmed(join(SRC, 'logo/humbiland-logo.png'), 1500, 'logo.webp');
   // A Föld kivágása a kész űrjelenetből.
   const earth = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1050">

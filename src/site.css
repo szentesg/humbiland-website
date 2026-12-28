@@ -80,14 +80,15 @@ h1 img{width:min(86vw,46rem);margin-inline:auto}
 .flying .descent{height:480vh;height:480svh}
 .flying .stage{position:sticky;top:0;height:100vh;height:100svh;padding:0;display:block;text-align:left}
 .flying .earth{display:block;position:absolute;right:0;bottom:0;width:min(62vw,60rem);transform-origin:100% 100%}
-.flying .ship{position:absolute;inset:0;margin:auto;width:min(43vw,74vh);aspect-ratio:1200/1114;height:auto;will-change:transform}
+.flying .ship{position:absolute;inset:0;margin:auto;width:min(48vw,100vh);aspect-ratio:1010/675;height:auto;will-change:transform}
 .bob{position:relative}
 .flying .bob{animation:bob 5s ease-in-out infinite alternate}
 @keyframes bob{from{transform:translateY(-1.4%)}to{transform:translateY(1.4%) rotate(1.2deg)}}
-.flame{position:absolute;right:97%;top:36%;width:42%;height:24%;opacity:var(--burn,1);border-radius:100% 0 0 100%/50%;
-  background:radial-gradient(100% 50% at 100% 50%,#fff6cf 0,#ffc65c 28%,#f58a3a88 58%,transparent 100%)}
+.flame{position:absolute;left:18%;top:84%;width:62%;height:62%;opacity:var(--burn,1);
+  background:radial-gradient(50% 90% at 50% 0,#fff3c4 0,#ffcf6b 22%,#f5a04a77 52%,transparent 100%)}
+.bob img{position:relative}
 .flying .intro{position:absolute;left:var(--gutter);bottom:clamp(3rem,13vh,9rem);max-width:min(52vw,46rem);z-index:2}
-@media (orientation:landscape){.flying h1{font-size:clamp(2.4rem,6.5vw,8rem)}.flying h1 img{width:min(47vw,54rem);margin:0}}
+@media (orientation:landscape){.flying h1{font-size:clamp(2.4rem,6.5vw,8rem)}.flying h1 img{width:min(41vw,50rem);margin:0}}
 .flying .scroll{display:block;margin-top:1.6rem;color:var(--lamp)}
 .flying .captions{position:absolute;inset:auto var(--gutter) clamp(3.9rem,7vh,4.5rem);max-width:none;display:grid;justify-items:center;z-index:2;pointer-events:none}
 .flying .captions .strip{grid-area:1/1;align-self:end;max-width:30em;opacity:0;font-size:1.12em;text-align:center}
@@ -95,7 +96,7 @@ h1 img{width:min(86vw,46rem);margin-inline:auto}
   .flying .intro{inset:clamp(5rem,13vh,8rem) var(--gutter) auto;max-width:none;text-align:center}
   .flying .lede{margin-inline:auto}
   .flying .scroll{position:absolute;left:50%;top:calc(100svh - clamp(5rem,13vh,8rem) - 6rem);margin:0;translate:-50% 0;white-space:nowrap;background:#14123ae6;border-radius:99px;padding:.4rem 1.2rem}
-  .flying .ship{width:min(84vw,46vh)}
+  .flying .ship{width:min(92vw,62vh)}
   .flying .earth{width:104vw}
   .flying .hill{height:48vh}
   .hill svg{width:auto;max-width:none;aspect-ratio:1600/520;margin-left:-17vh}
@@ -182,5 +183,5 @@ main{overflow-x:clip}
 @media (max-width:480px) and (max-height:700px){
   .flying .intro{top:4rem}.flying .lede{font-size:1rem;margin-top:.5rem}
   .flying .scroll{top:calc(100svh - 10rem)}
-  .flying .ship{width:min(76vw,46vh)}
+  .flying .ship{width:min(90vw,62vh)}
 }

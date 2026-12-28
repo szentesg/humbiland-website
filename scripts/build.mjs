@@ -1,6 +1,6 @@
 // A content mappából statikus oldalt készít a dist mappába.
 import { cp, mkdir, rm, writeFile, readFile, readdir } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import { characters } from '../content/characters.mjs';
@@ -17,6 +17,9 @@ for (const [font, weights] of [['corben', [700]], ['andika', [400, 700]]]) for (
   const file = `${font}-${set}-${w}-normal.woff2`;
   await cp(`node_modules/@fontsource/${font}/files/${file}`, `dist/fonts/${file}`);
 }
+// A tartalomból képzett verzió, hogy a kicserélt képet a visszatérő látogató is rögtön megkapja.
+const stamp = (html) => html.replace(/\/(?:img\/scenes\/[\w-]+\.webp|img\/logo\.webp|audio\/theme\.mp3)/g,
+  (path) => `${path}?v=${createHash('sha256').update(readFileSync(`public${path}`)).digest('hex').slice(0, 10)}`);
 const versioned = async (file) => {
   const body = await readFile(`src/${file}`);
   await writeFile(`dist/${file}`, body);
@@ -150,7 +153,7 @@ ${hasMusic ? '<audio id="theme" src="/audio/theme.mp3" loop preload="none"></aud
 
 for (const lang of ['hu', 'en']) {
   await mkdir(`dist/${lang}`, { recursive: true });
-  await writeFile(`dist/${lang}/index.html`, await page(lang));
+  await writeFile(`dist/${lang}/index.html`, stamp(await page(lang)));
 }
 await writeFile('dist/404.html', `${head('hu', null, '<title>404 – Humbiland</title>\n<meta name="robots" content="noindex">\n')}
 <body class="lost"><main><img src="/img/stinky/special.webp" alt="Stinky">
