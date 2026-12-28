@@ -1,0 +1,19 @@
+{
+  "name": "humbiland-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "images": "node scripts/images.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && wrangler dev",
+    "test": "npm run build && node --test",
+    "deploy": "npm run test && wrangler deploy"
+  },
+  "devDependencies": {
+    "@fontsource/andika": "^6.0.1",
+    "@fontsource/corben": "^6.0.0",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "wrangler": "^4.177.0"
+  }
+}

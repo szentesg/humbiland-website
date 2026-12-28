@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "humbiland",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Enélkül a böngészőből megnyitott "/" a 404-es oldalt kapná, nem a nyelvválasztót.
+    "run_worker_first": ["/"]
+  }
+  // Élesítéskor, ha a domain már a Cloudflare-fiókban van:
+  // "routes": [{ "pattern": "humbiland.com", "custom_domain": true }]
+}
