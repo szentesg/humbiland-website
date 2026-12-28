@@ -23,6 +23,8 @@ test('a gyökércím átirányít, a többi statikus', async () => {
   const res = await worker.fetch(req({ 'Accept-Language': 'hu' }), env);
   assert.equal(res.status, 302);
   assert.equal(res.headers.get('Location'), '/hu/');
+  const www = await worker.fetch(new Request('https://www.humbiland.com/', { headers: { 'Accept-Language': 'hu' } }), env);
+  assert.equal(www.headers.get('Location'), 'https://humbiland.com/hu/');
   assert.equal(await (await worker.fetch(req({}, '/hu/'), env)).text(), 'asset');
 });
 

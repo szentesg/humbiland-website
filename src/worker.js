@@ -23,7 +23,7 @@ export default {
     return new Response(null, {
       status: 302,
       headers: {
-        Location: `/${pickLanguage(request)}/${url.search}`,
+        Location: `${url.hostname === 'www.humbiland.com' ? 'https://humbiland.com' : ''}/${pickLanguage(request)}/${url.search}`,
         Vary: 'Accept-Language, Cookie',
         'Cache-Control': 'private, no-store',
       },
