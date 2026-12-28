@@ -168,6 +168,20 @@ html:not(.js) .moods{display:none}
 .games strong{font-size:1.1em}
 @media (min-width:980px){.game-in{grid-template-columns:1fr 1.05fr}.game-copy{align-self:start;position:sticky;top:4rem}}
 footer{margin-top:clamp(4rem,9vw,8rem);text-align:center;font:700 clamp(1.3rem,2.4vw,2rem)/1.3 var(--display);color:var(--lilac)}
+footer .legal{margin-top:1.2rem;font:400 1rem/1.6 var(--body)}
+.legal a{display:inline-block;padding:.6rem 1rem;color:#fff}
+
+/* Adatvédelem */
+.paper{background:var(--paper)}
+.paper .top{position:static;color:var(--ink)}
+.paper .top nav a{font-family:var(--display);font-weight:700}
+.paper .top :focus-visible{outline-color:var(--plum)}
+.paper main{max-width:42rem;margin:auto;padding:clamp(1.5rem,5vw,3.5rem) var(--gutter) 5rem}
+.paper h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;margin-bottom:1.6rem}
+.paper h2{font-size:clamp(1.3rem,1.15rem + .6vw,1.6rem);margin:2.4rem 0 .6rem}
+.paper p+p{margin-top:.9rem}
+.paper main a{color:var(--plum)}
+.paper code{font-size:.92em;overflow-wrap:anywhere}
 
 /* 404 */
 .lost{background:var(--sky)}

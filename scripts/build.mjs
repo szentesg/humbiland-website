@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import { characters } from '../content/characters.mjs';
 import { strings } from '../content/strings.mjs';
+import { privacy } from '../content/privacy.mjs';
 
 const SITE = 'https://humbiland.com';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -142,7 +143,7 @@ ${hasPicnic ? `<figure class="leaf left">${await scene('picnic', S.picnic.alt, '
 <div class="game-copy"><h2>${t.gameTitle}</h2><p>${t.gameText}</p><ul class="promises">${t.promises.map((p) => `<li>${p}</li>`).join('')}</ul></div>
 <div class="games"><h3>${t.gamesTitle}</h3><ul>${t.games.map(([id, n, d]) => `<li><img src="/img/${id}/small.webp" alt="" loading="lazy"><div><strong>${n}</strong><p>${d}</p></div></li>`).join('')}</ul></div>
 </div>
-<footer><p>${t.footer}</p></footer>
+<footer><p>${t.footer}</p><p class="legal"><a href="/${lang}/${privacy[lang].path}/">${privacy[lang].link}</a></p></footer>
 </section>
 </main>
 ${hasMusic ? `<button type="button" id="music" data-on="${t.musicOn}" data-off="${t.musicOff}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5v10.2A3.6 3.6 0 1 0 11 18V8.4l8-1.9v6.2a3.6 3.6 0 1 0 2 3.3V2z"/></svg><span>${t.musicOn}</span></button>` : ''}
@@ -151,7 +152,38 @@ ${hasMusic ? '<audio id="theme" src="/audio/theme.mp3" loop preload="none"></aud
 </html>`;
 }
 
+const rich = (s) => esc(s)
+  .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+  .replace(/`(.+?)`/g, '<code>$1</code>')
+  .replace(/https:\/\/[\w./-]+/g, (url) => `<a href="${url}">${url}</a>`)
+  .replace(/[\w.]+@[\w-]+\.[a-z]+/g, (mail) => `<a href="mailto:${mail}">${mail}</a>`);
+const urlOf = (lang) => `${SITE}/${lang}/${privacy[lang].path}/`;
+
+function privacyPage(lang) {
+  const p = privacy[lang], other = lang === 'hu' ? 'en' : 'hu';
+  const extra = `<title>${esc(p.title)} – Humbiland</title>
+<meta name="description" content="${esc(p.description)}">
+<link rel="canonical" href="${urlOf(lang)}">
+<link rel="alternate" hreflang="hu" href="${urlOf('hu')}">
+<link rel="alternate" hreflang="en" href="${urlOf('en')}">
+`;
+  const text = (list) => list.map((s) => `<p>${rich(s)}</p>`).join('\n');
+  return `${head(lang, null, extra)}
+<body class="paper">
+<header class="top"><nav><a href="/${lang}/">Humbiland</a></nav>
+<div class="tools"><a href="/${other}/${privacy[other].path}/" hreflang="${other}" lang="${other}">${strings[lang].langLabel}</a></div></header>
+<main>
+<h1>${esc(p.title)}</h1>
+${text(p.intro)}
+${p.sections.map(([h, list]) => `<h2>${esc(h)}</h2>\n${text(list)}`).join('\n')}
+</main>
+</body>
+</html>`;
+}
+
 for (const lang of ['hu', 'en']) {
+  await mkdir(`dist/${lang}/${privacy[lang].path}`, { recursive: true });
+  await writeFile(`dist/${lang}/${privacy[lang].path}/index.html`, privacyPage(lang));
   await mkdir(`dist/${lang}`, { recursive: true });
   await writeFile(`dist/${lang}/index.html`, stamp(await page(lang)));
 }
@@ -159,7 +191,7 @@ await writeFile('dist/404.html', `${head('hu', null, '<title>404 – Humbiland</
 <body class="lost"><main><img src="/img/stinky/special.webp" alt="Stinky">
 ${['hu', 'en'].map((l) => `<div lang="${l}"><h1>${strings[l].notFound}</h1><p>${strings[l].notFoundText}</p><p><a href="/${l}/">${strings[l].home}</a></p></div>`).join('')}</main></body></html>`);
 await writeFile('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
-await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}/hu/</loc></url><url><loc>${SITE}/en/</loc></url></urlset>\n`);
+await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}/hu/</loc></url><url><loc>${SITE}/en/</loc></url><url><loc>${urlOf('hu')}</loc></url><url><loc>${urlOf('en')}</loc></url></urlset>\n`);
 await writeFile('dist/_headers', `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

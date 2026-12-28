@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import worker, { pickLanguage } from '../src/worker.js';
 import { strings } from '../content/strings.mjs';
+import { privacy } from '../content/privacy.mjs';
 
 const req = (headers = {}, path = '/') => new Request(`https://humbiland.com${path}`, { headers });
 
@@ -41,4 +42,17 @@ for (const lang of ['hu', 'en']) test(`minden hivatkozott fájl és horgony megv
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), id);
   for (const [, id, body] of html.matchAll(/<article class="profile" id="(\w+)"(.*?)<\/article>/gs))
     for (const [, mood] of body.matchAll(/data-mood="(\w+)"/g)) assert.ok(existsSync(`dist/img/${id}/${mood}.webp`), `${id}/${mood}`);
+});
+
+test('az adatvédelmi oldalak elérhetők és teljesek', () => {
+  assert.equal(privacy.hu.sections.length, privacy.en.sections.length);
+  for (const lang of ['hu', 'en']) {
+    const path = `/${lang}/${privacy[lang].path}/`;
+    const html = readFileSync(`dist${path}index.html`, 'utf8');
+    assert.ok(readFileSync(`dist/${lang}/index.html`, 'utf8').includes(`href="${path}"`), 'a láblécből elérhető');
+    assert.match(html, /com\.secondcoffeegames\.humbiland/);
+    assert.match(html, /mailto:hello@secondcoffeegames\.com"/);
+    assert.doesNotMatch(html, /undefined|\[object|\*\*|`/);
+    for (const [, file] of html.matchAll(/(?:src|href)="(\/[^"?]*)/g)) assert.ok(existsSync(`dist${file}`), file);
+  }
 });
